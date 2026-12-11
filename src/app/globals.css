@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- Toast animations ---------- */
+
+@keyframes toast-slide-from-right {
+  from { opacity: 0; transform: translateX(110%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toast-slide-from-left {
+  from { opacity: 0; transform: translateX(-110%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toast-slide-from-top {
+  from { opacity: 0; transform: translateY(-110%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toast-slide-from-bottom {
+  from { opacity: 0; transform: translateY(110%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toast-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes toast-scale {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes toast-bounce {
+  0% { opacity: 0; transform: translateY(-40px) scale(0.9); }
+  50% { opacity: 1; transform: translateY(8px) scale(1.02); }
+  70% { transform: translateY(-4px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toast-progress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.toast-anim-slide-right { animation: toast-slide-from-right 0.4s ease-out both; }
+.toast-anim-slide-left { animation: toast-slide-from-left 0.4s ease-out both; }
+.toast-anim-slide-top { animation: toast-slide-from-top 0.4s ease-out both; }
+.toast-anim-slide-bottom { animation: toast-slide-from-bottom 0.4s ease-out both; }
+.toast-anim-fade { animation: toast-fade 0.4s ease-out both; }
+.toast-anim-scale { animation: toast-scale 0.3s ease-out both; }
+.toast-anim-bounce { animation: toast-bounce 0.6s ease-out both; }
+
+.toast-progress-bar {
+  transform-origin: left;
+  animation-name: toast-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="toast-anim-"] { animation-duration: 0.01ms; }
 }
